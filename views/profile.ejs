@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <div class="w-full max-h-screen bg-white px-40 py-5 text-white flex item-center">
+        <div class="min-w-100 max-w-200 h-120 bg-zinc-800 rounded-4xl">
+            <div class="flex justify-center gap-5 mb-5">
+                <div class="w-20 h-20 rounded-md mt-12">
+                    <img class="w-full h-full object-cover rounded-lg overflow-hidden" src="/images/uploads/<%= user.profilepic %>" alt="">
+                </div>
+                <p class="text-center mb-10 font-bold text-white mt-20">hello, <%= user.name %> </p>
+            </div>
+            <h5 class="mb-5 text-center">you can create a new post.</h5>
+            <form action="/post" method="post">
+                <textarea placeholder="what's in your mind?" class=" block w-75 resize-none bg-treansparent border-2 border-zinc-400 border-md text-center p-3 outline-none ml-12"  name="content"></textarea>
+                <div class="flex space-evenly gap-15 ml-8 mt-5">
+                    <input class="block w-52 px-3 py-2 bg-blue-500 rounded-md mt-2" type="submit" value="Create now post">
+                    <a class="bg-red-500 rounded-md px-3 py-2 mt-5 inline-block text-sm" href="/logout">Logout</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="posts w-full min-h-screen bg-white p-20 text-zinc-400">
+        <h3 class="text-zinc-400">Your Posts</h3>
+        <div class="postcontainer flex flex-wrap gap-5">
+            <% user.posts.reverse().forEach(function(post) { %>
+                <div class="post mb-4 w-1/4 p-5 border-[1px] border-zinc-800 p-4 mt-5 rounded-md bg-zinc-800">
+                    <h4 class="text-blue-500 mb-2">@<%= user.username %></h4>
+                    <p class="text-white text-sm tracking-tight"><%= post.content %></p>
+                    <small class="mt-4 inline-block"><%= post.likes.length %>likes</small>
+                    <div class="btns flex mt-1 gap-5">
+                        <a class="text-blue-500" href="/like/<%= post.id %>">
+                            <%= post.likes.indexOf(user._id) === -1 ? "Like": "Unlike" %>
+                        </a>
+                        <a class="text-zinc-600" href="/edit/<%= post._id %>">edit</a>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+</body>
+</html>
